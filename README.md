@@ -1,29 +1,39 @@
-# Logística Alpha - Automação de Cadastro de Fretes
+# Logística Alpha
 
-Projeto de automação de entrada de dados desenvolvido em Python. O objetivo é eliminar o preenchimento manual de planilhas, garantindo a padronização e persistência dos dados para futura análise.
+Programa de computador para cadastrar fretes e clientes sem precisar editar a planilha na mão. Os dados são preenchidos em uma tela e salvos em arquivos CSV.
 
-**Contexto:** Desenvolvido durante o Bootcamp de Análise de Dados da Generation Brasil.
+Fiz este projeto em 2025, enquanto estudava análise de dados no bootcamp da Generation Brasil.
 
----
+![Tela inicial da Logística Alpha](docs/tela.png)
 
-## Visão Geral do Projeto
+## O que ele faz
 
-A aplicação resolve o problema de descentralização de informações logísticas. Ao invés de manipular arquivos CSV/Excel diretamente  o que é propenso a erros humanos , o usuário utiliza uma interface gráfica controlada.
+- Cadastra fretes: registro, origem, destino, cliente, produto e status
+- Cadastra clientes: registro, nome, sobrenome, cidade e bairro
+- Avisa quando falta um campo obrigatório (registro e cliente no frete, nome no cliente)
+- Avisa quando o CSV está aberto em outro programa e não pode ser salvo
 
-**Principais Funcionalidades:**
-* **Interface Gráfica (GUI):** Formulários de cadastro construídos com Tkinter.
-* **Persistência de Dados:** Uso da biblioteca Pandas para gerenciar, estruturar e salvar os dados em arquivos CSV (`dados_frete.csv` e `dados_clientes.csv`).
-* **Validação de Entrada:** Tratamento de exceções para impedir registros vazios ou corrupção de arquivos abertos.
-* **Separação de Responsabilidades:** Código estruturado em módulo de interface (`main.py`) e módulo lógico (`funcoes.py`).
+## Como rodar
 
----
+Você precisa do Python 3. O Tkinter já vem junto na instalação do Windows.
 
-## Estrutura do Repositório
+```bash
+pip install -r requirements.txt
+python main.py
+```
 
-```text
-/
-├── main.py              # Interface do usuário (Front-end Desktop)
-├── funcoes.py           # Lógica de manipulação de dados (Back-end/Pandas)
-├── dados_frete.csv      # Base de dados de fretes (Gerado pelo sistema)
-├── dados_clientes.csv   # Base de dados de clientes (Gerado pelo sistema)
-└── requirements.txt     # Dependências do projeto
+Os cadastros são salvos em `dados_frete.csv` e `dados_clientes.csv`, na pasta de onde o programa foi aberto. Se os arquivos não existirem, ele cria.
+
+## Arquivos
+
+| Arquivo | O que tem |
+|---|---|
+| `main.py` | As telas, feitas com Tkinter |
+| `funcoes.py` | As validações e o salvamento com Pandas |
+| `requirements.txt` | A dependência do projeto |
+
+## Próximos passos
+
+- [ ] Listar os cadastros na tela
+- [ ] Impedir registros repetidos
+- [ ] Trocar os CSVs por um banco de dados
